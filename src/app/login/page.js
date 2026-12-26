@@ -56,7 +56,7 @@ export default function LoginPage() {
     try {
       const { error } = await signIn.social({
         provider: "google",
-        callbackURL: "/",
+          callbackURL: "http://localhost:3000/",
       });
 
       if (error) {
