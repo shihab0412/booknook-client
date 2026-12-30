@@ -1,6 +1,6 @@
 
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -15,7 +15,6 @@ import {
 
 import HeroSlider from "./Components/HeroSlider";
 
-const API_URL = "http://localhost:5000";
 
 export default function Home() {
   const [books, setBooks] = useState([]);

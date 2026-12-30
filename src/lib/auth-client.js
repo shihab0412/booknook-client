@@ -1,25 +1,18 @@
 
 import { createAuthClient } from "better-auth/react";
 import { jwtClient } from "better-auth/client/plugins";
+import { API_URL } from "@/lib/api";
 
 export const authClient = createAuthClient({
-  baseURL: "http://localhost:5000",
-
+  baseURL: API_URL,
   plugins: [jwtClient()],
-
   fetchOptions: {
     credentials: "include",
   },
 });
 
-export const {
-  signIn,
-  signUp,
-  signOut,
-  useSession,
-} = authClient;
+export const { signIn, signUp, signOut, useSession } = authClient;
 
-// Get JWT token
 export const getAuthToken = async () => {
   const { data, error } = await authClient.token();
 
@@ -30,7 +23,6 @@ export const getAuthToken = async () => {
   return data.token;
 };
 
-// Send authenticated API requests
 export const authFetch = async (url, options = {}) => {
   const token = await getAuthToken();
 
