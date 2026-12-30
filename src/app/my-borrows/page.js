@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { BookOpen, CalendarDays, RotateCcw } from "lucide-react";
 import { toast } from "react-toastify";
-import { useSession } from "@/lib/auth-client";
+import { useSession, authFetch } from "@/lib/auth-client";
 
 export default function MyBorrowsPage() {
   const router = useRouter();
@@ -24,7 +24,7 @@ export default function MyBorrowsPage() {
     try {
       setLoading(true);
 
-      const response = await fetch(
+      const response = await authFetch(
         `http://localhost:5000/borrows?email=${encodeURIComponent(user.email)}`
       );
 
@@ -67,7 +67,7 @@ export default function MyBorrowsPage() {
     try {
       setReturningId(borrowId);
 
-      const response = await fetch(
+      const response = await authFetch(
         `http://localhost:5000/borrows/${borrowId}`,
         {
           method: "DELETE",
@@ -81,6 +81,7 @@ export default function MyBorrowsPage() {
       }
 
       toast.success("Book returned successfully!");
+
       setBorrows((previous) =>
         previous.filter((borrow) => borrow._id !== borrowId)
       );
@@ -105,7 +106,6 @@ export default function MyBorrowsPage() {
   return (
     <div className="min-h-screen bg-[#faf8f3] px-4 py-12">
       <div className="max-w-7xl mx-auto">
-
         <div className="mb-10">
           <p className="text-[#b68b5c] font-semibold uppercase tracking-widest text-sm">
             Your Reading Collection
@@ -154,7 +154,6 @@ export default function MyBorrowsPage() {
           </div>
         ) : (
           <div className="bg-white border border-[#e5dfd2] rounded-2xl overflow-hidden">
-
             <div className="overflow-x-auto">
               <table className="table w-full">
                 <thead>
@@ -229,7 +228,6 @@ export default function MyBorrowsPage() {
                 </tbody>
               </table>
             </div>
-
           </div>
         )}
       </div>
