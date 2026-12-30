@@ -173,7 +173,7 @@ const Footer = () => {
             </p>
 
             <p className="text-sm text-white/55">
-              Made with <span className="text-[#d9a66b]">♥</span> for book lovers.
+              Made with <span className="text-[#d9a66b]">♥</span> by Saiful Islam Shihab.
             </p>
           </div>
         </div>
