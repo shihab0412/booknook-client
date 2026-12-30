@@ -1,6 +1,6 @@
 
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession, authFetch } from "@/lib/auth-client";
@@ -131,9 +131,7 @@ export default function AddBookPage() {
       };
 
       // Send JWT token with protected API request
-      const response = await authFetch(
-        "http://localhost:5000/books",
-        {
+      const response = authFetch(`${API_URL}/books`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

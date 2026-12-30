@@ -1,6 +1,6 @@
 
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -42,8 +42,7 @@ export default function BookDetailsPage() {
 
     const fetchBook = async () => {
       try {
-        const response = await fetch(`http://localhost:5000/books/${id}`);
-
+        const response = await fetch(`${API_URL}/books/${id}`);
         if (!response.ok) {
           throw new Error("Book not found");
         }
@@ -99,7 +98,7 @@ export default function BookDetailsPage() {
     try {
       setBorrowing(true);
 
-      const response = await authFetch("http://localhost:5000/borrows", {
+      const response = await authFetch(`${API_URL}/borrows`,  {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

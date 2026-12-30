@@ -1,6 +1,6 @@
 
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -17,7 +17,7 @@ import {
 import { toast } from "react-toastify";
 import { useSession, authFetch } from "@/lib/auth-client";
 
-const API_URL = "http://localhost:5000";
+
 
 const categories = ["Fiction", "Science", "History", "Kids", "Others"];
 

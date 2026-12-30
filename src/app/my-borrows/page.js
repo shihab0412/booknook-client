@@ -1,6 +1,6 @@
 
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -25,7 +25,7 @@ export default function MyBorrowsPage() {
       setLoading(true);
 
       const response = await authFetch(
-        `http://localhost:5000/borrows?email=${encodeURIComponent(user.email)}`
+       `${API_URL}/borrows?email=${encodeURIComponent(user.email)}`
       );
 
       if (!response.ok) {
@@ -68,7 +68,7 @@ export default function MyBorrowsPage() {
       setReturningId(borrowId);
 
       const response = await authFetch(
-        `http://localhost:5000/borrows/${borrowId}`,
+      `${API_URL}/borrows/${borrowId}`,
         {
           method: "DELETE",
         }

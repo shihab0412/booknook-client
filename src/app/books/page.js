@@ -1,6 +1,6 @@
 
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BookOpen, Search, Eye, LoaderCircle } from "lucide-react";
@@ -14,7 +14,7 @@ export default function BooksPage() {
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-        const response = await fetch("http://localhost:5000/books");
+     const response = await fetch(`${API_URL}/books`);
 
         if (!response.ok) {
           throw new Error("Failed to load books");
