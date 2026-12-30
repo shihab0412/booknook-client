@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useSession } from "@/lib/auth-client";
+import { useSession, authFetch } from "@/lib/auth-client";
 import { toast } from "react-toastify";
 import {
   BookOpen,
@@ -112,7 +112,9 @@ export default function AddBookPage() {
 
     try {
       setUploading(true);
+
       const imageUrl = await uploadImage(file);
+
       setUploading(false);
 
       const bookData = {
@@ -128,24 +130,32 @@ export default function AddBookPage() {
         },
       };
 
-      const response = await fetch("http://localhost:5000/books", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(bookData),
-      });
+      // Send JWT token with protected API request
+      const response = await authFetch(
+        "http://localhost:5000/books",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(bookData),
+        }
+      );
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || result.error || "Could not add book.");
+        throw new Error(
+          result.message || result.error || "Could not add book."
+        );
       }
 
       toast.success("Book added successfully!");
+
       router.push("/books");
       router.refresh();
     } catch (error) {
+      console.error("Add Book Error:", error);
       toast.error(error.message || "Something went wrong.");
     } finally {
       setLoading(false);
@@ -166,12 +176,15 @@ export default function AddBookPage() {
       <div className="flex min-h-[70vh] items-center justify-center bg-[#faf8f3] px-4">
         <div className="rounded-3xl border border-[#e5dfd2] bg-white p-10 text-center shadow-lg">
           <BookOpen className="mx-auto mb-4 text-[#285943]" size={45} />
+
           <h2 className="text-2xl font-bold text-[#26352d]">
             Login Required
           </h2>
+
           <p className="mt-2 text-gray-500">
             Please login to add a new book.
           </p>
+
           <button
             onClick={() => router.push("/login")}
             className="mt-6 rounded-xl bg-[#285943] px-7 py-3 font-bold text-white hover:bg-[#26352d]"
@@ -209,10 +222,12 @@ export default function AddBookPage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#285943]/10 text-[#285943]">
               <BookOpen size={25} />
             </div>
+
             <div>
               <h2 className="text-xl font-bold text-[#26352d]">
                 Book Information
               </h2>
+
               <p className="text-sm text-gray-500">
                 Fill in the details below.
               </p>
@@ -225,6 +240,7 @@ export default function AddBookPage() {
               <label className="mb-2 block text-sm font-semibold text-[#26352d]">
                 Book Title *
               </label>
+
               <input
                 type="text"
                 name="title"
@@ -240,6 +256,7 @@ export default function AddBookPage() {
               <label className="mb-2 block text-sm font-semibold text-[#26352d]">
                 Author Name *
               </label>
+
               <input
                 type="text"
                 name="author"
@@ -255,6 +272,7 @@ export default function AddBookPage() {
               <label className="mb-2 block text-sm font-semibold text-[#26352d]">
                 Category *
               </label>
+
               <select
                 name="category"
                 value={formData.category}
@@ -289,6 +307,7 @@ export default function AddBookPage() {
                   <Upload className="mr-2 inline" size={17} />
                   Choose Book Image
                 </span>
+
                 <span className="mt-2 text-xs text-gray-500">
                   JPG, PNG or WEBP · Maximum 5 MB
                 </span>
@@ -308,6 +327,7 @@ export default function AddBookPage() {
               <label className="mb-2 block text-sm font-semibold text-[#26352d]">
                 Short Description *
               </label>
+
               <textarea
                 name="description"
                 rows={4}
@@ -323,6 +343,7 @@ export default function AddBookPage() {
               <label className="mb-2 block text-sm font-semibold text-[#26352d]">
                 Total Copies *
               </label>
+
               <input
                 type="number"
                 name="totalCopies"
@@ -345,6 +366,7 @@ export default function AddBookPage() {
                 <label className="mb-2 block text-xs font-semibold text-gray-500">
                   User Name
                 </label>
+
                 <div className="flex items-center gap-3 rounded-xl border border-[#e5dfd2] bg-[#f1ede4] px-4 py-3 text-sm text-[#26352d]">
                   <UserRound size={18} className="text-[#285943]" />
                   <span className="truncate">{user.name}</span>
@@ -355,6 +377,7 @@ export default function AddBookPage() {
                 <label className="mb-2 block text-xs font-semibold text-gray-500">
                   User Email
                 </label>
+
                 <div className="flex items-center gap-3 rounded-xl border border-[#e5dfd2] bg-[#f1ede4] px-4 py-3 text-sm text-[#26352d]">
                   <Mail size={18} className="shrink-0 text-[#285943]" />
                   <span className="truncate">{user.email}</span>
