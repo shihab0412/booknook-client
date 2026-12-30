@@ -3,7 +3,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   BookOpen,
@@ -16,7 +15,7 @@ import {
   Library,
 } from "lucide-react";
 import { toast } from "react-toastify";
-import { useSession } from "@/lib/auth-client";
+import { useSession, authFetch } from "@/lib/auth-client";
 
 const API_URL = "http://localhost:5000";
 
@@ -50,6 +49,7 @@ export default function MyBooksPage() {
     }
   }, [isPending, user, router]);
 
+  // Fetch user's books (GET is public)
   const fetchMyBooks = async () => {
     if (!user?.email) return;
 
@@ -107,6 +107,7 @@ export default function MyBooksPage() {
     }));
   };
 
+  // Update book with JWT
   const handleUpdate = async (e) => {
     e.preventDefault();
 
@@ -120,7 +121,10 @@ export default function MyBooksPage() {
       return;
     }
 
-    if (!Number.isInteger(formData.totalCopies) || formData.totalCopies < 1) {
+    if (
+      !Number.isInteger(formData.totalCopies) ||
+      formData.totalCopies < 1
+    ) {
       toast.error("Total copies must be at least 1.");
       return;
     }
@@ -128,7 +132,7 @@ export default function MyBooksPage() {
     try {
       setSaving(true);
 
-      const response = await fetch(
+      const response = await authFetch(
         `${API_URL}/books/${editingBook._id}`,
         {
           method: "PATCH",
@@ -146,22 +150,25 @@ export default function MyBooksPage() {
       }
 
       toast.success("Book updated successfully!");
+
       setEditingBook(null);
       fetchMyBooks();
     } catch (error) {
+      console.error(error);
       toast.error(error.message || "Something went wrong.");
     } finally {
       setSaving(false);
     }
   };
 
+  // Delete book with JWT
   const handleDelete = async () => {
     if (!deletingBook) return;
 
     try {
       setDeleting(true);
 
-      const response = await fetch(
+      const response = await authFetch(
         `${API_URL}/books/${deletingBook._id}`,
         {
           method: "DELETE",
@@ -182,6 +189,7 @@ export default function MyBooksPage() {
 
       setDeletingBook(null);
     } catch (error) {
+      console.error(error);
       toast.error(error.message || "Something went wrong.");
     } finally {
       setDeleting(false);
@@ -225,7 +233,7 @@ export default function MyBooksPage() {
           </Link>
         </div>
 
-        {/* Book count */}
+        {/* Book Count */}
         <div className="bg-white border border-[#e5dfd2] rounded-2xl p-6 mb-8 shadow-sm">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-[#eaf1eb] flex items-center justify-center text-[#285943]">
@@ -236,6 +244,7 @@ export default function MyBooksPage() {
               <p className="text-sm text-gray-500">
                 Total Books Added
               </p>
+
               <h2 className="text-2xl font-bold text-[#26352d]">
                 {books.length}
               </h2>
@@ -243,13 +252,12 @@ export default function MyBooksPage() {
           </div>
         </div>
 
-        {/* Loading */}
+        {/* Loading and Books */}
         {loading ? (
           <div className="flex justify-center py-20">
             <Loader2 className="w-9 h-9 animate-spin text-[#285943]" />
           </div>
         ) : books.length === 0 ? (
-          /* Empty state */
           <div className="bg-white border border-[#e5dfd2] rounded-2xl text-center py-20 px-5">
             <div className="w-20 h-20 rounded-full bg-[#eaf1eb] flex items-center justify-center mx-auto mb-5">
               <BookOpen size={38} className="text-[#285943]" />
@@ -273,7 +281,6 @@ export default function MyBooksPage() {
             </Link>
           </div>
         ) : (
-          /* Books grid */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
             {books.map((book) => (
               <div
@@ -345,6 +352,7 @@ export default function MyBooksPage() {
                 <h2 className="text-2xl font-bold text-[#26352d]">
                   Edit Book
                 </h2>
+
                 <p className="text-sm text-gray-500 mt-1">
                   Update your book information.
                 </p>
@@ -365,6 +373,7 @@ export default function MyBooksPage() {
                 <label className="block text-sm font-semibold text-[#26352d] mb-2">
                   Book Title
                 </label>
+
                 <input
                   type="text"
                   name="title"
@@ -379,6 +388,7 @@ export default function MyBooksPage() {
                 <label className="block text-sm font-semibold text-[#26352d] mb-2">
                   Author
                 </label>
+
                 <input
                   type="text"
                   name="author"
@@ -394,6 +404,7 @@ export default function MyBooksPage() {
                   <label className="block text-sm font-semibold text-[#26352d] mb-2">
                     Category
                   </label>
+
                   <select
                     name="category"
                     value={formData.category}
@@ -412,6 +423,7 @@ export default function MyBooksPage() {
                   <label className="block text-sm font-semibold text-[#26352d] mb-2">
                     Total Copies
                   </label>
+
                   <input
                     type="number"
                     name="totalCopies"
@@ -428,6 +440,7 @@ export default function MyBooksPage() {
                 <label className="block text-sm font-semibold text-[#26352d] mb-2">
                   Book Image URL
                 </label>
+
                 <input
                   type="url"
                   name="image"
@@ -442,6 +455,7 @@ export default function MyBooksPage() {
                 <label className="block text-sm font-semibold text-[#26352d] mb-2">
                   Description
                 </label>
+
                 <textarea
                   name="description"
                   value={formData.description}
@@ -471,6 +485,7 @@ export default function MyBooksPage() {
                   ) : (
                     <Save size={18} />
                   )}
+
                   {saving ? "Saving..." : "Save Changes"}
                 </button>
               </div>
@@ -519,6 +534,7 @@ export default function MyBooksPage() {
                 ) : (
                   <Trash2 size={18} />
                 )}
+
                 {deleting ? "Deleting..." : "Delete"}
               </button>
             </div>
