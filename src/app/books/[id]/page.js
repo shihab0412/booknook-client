@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "react-toastify";
-import { useSession } from "@/lib/auth-client";
+import { useSession, authFetch } from "@/lib/auth-client";
 
 export default function BookDetailsPage() {
   const { id } = useParams();
@@ -99,7 +99,7 @@ export default function BookDetailsPage() {
     try {
       setBorrowing(true);
 
-      const response = await fetch("http://localhost:5000/borrows", {
+      const response = await authFetch("http://localhost:5000/borrows", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -173,7 +173,6 @@ export default function BookDetailsPage() {
   return (
     <div className="min-h-screen bg-[#faf8f3] py-12 px-4">
       <div className="max-w-6xl mx-auto">
-
         <Link
           href="/books"
           className="flex items-center gap-2 text-[#285943] font-semibold mb-8"
@@ -183,7 +182,6 @@ export default function BookDetailsPage() {
         </Link>
 
         <div className="grid md:grid-cols-2 gap-10 bg-white rounded-2xl shadow-sm border border-[#e5dfd2] p-6 md:p-10">
-
           <div className="min-h-[350px] md:min-h-[500px] rounded-xl overflow-hidden bg-[#f1ede4] flex items-center justify-center">
             {book.image && (
               <img
@@ -195,7 +193,6 @@ export default function BookDetailsPage() {
           </div>
 
           <div className="flex flex-col justify-center">
-
             <span className="w-fit px-4 py-1.5 rounded-full bg-[#e8f0e9] text-[#285943] text-sm font-semibold">
               {book.category}
             </span>
@@ -210,7 +207,6 @@ export default function BookDetailsPage() {
             </p>
 
             <div className="border-y border-[#e5dfd2] py-6 my-7 space-y-4">
-
               <div className="flex justify-between">
                 <span className="flex items-center gap-2 text-gray-600">
                   <Layers size={18} />
@@ -238,7 +234,6 @@ export default function BookDetailsPage() {
                   <strong>{formatDate(book.addedAt)}</strong>
                 </div>
               )}
-
             </div>
 
             <h3 className="text-lg font-bold text-[#26352d] mb-2">
@@ -260,7 +255,6 @@ export default function BookDetailsPage() {
             >
               {isAvailable ? "Borrow This Book" : "Not Available"}
             </button>
-
           </div>
         </div>
       </div>
@@ -268,9 +262,7 @@ export default function BookDetailsPage() {
       {/* Borrow Modal */}
       {showModal && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-
           <div className="bg-white w-full max-w-lg rounded-2xl shadow-xl p-6 md:p-8 relative">
-
             <button
               onClick={() => setShowModal(false)}
               className="absolute top-5 right-5 text-gray-500 hover:text-red-500"
@@ -288,7 +280,6 @@ export default function BookDetailsPage() {
             </p>
 
             <form onSubmit={handleBorrow} className="space-y-4">
-
               <div>
                 <label className="block text-sm font-semibold mb-2 text-[#26352d]">
                   Book Title
@@ -357,7 +348,6 @@ export default function BookDetailsPage() {
               >
                 {borrowing ? "Processing..." : "Confirm Borrow"}
               </button>
-
             </form>
           </div>
         </div>
