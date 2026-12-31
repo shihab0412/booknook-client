@@ -1,13 +1,6 @@
-
 import Link from "next/link";
 
-import {
-  BookOpen,
-  Mail,
-  MapPin,
-  Phone,
-  ArrowUpRight,
-} from "lucide-react";
+import { BookOpen, Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
 
 import {
   FaFacebookF,
@@ -52,7 +45,6 @@ const Footer = () => {
     <footer className="bg-[#26352d] text-[#faf8f3]">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
-
           {/* Brand Section */}
           <div>
             <Link href="/" className="mb-5 inline-flex items-center gap-3">
@@ -118,26 +110,17 @@ const Footer = () => {
 
             <ul className="space-y-5">
               <li className="flex items-start gap-3 text-sm text-white/65">
-                <Mail
-                  size={19}
-                  className="mt-0.5 shrink-0 text-[#d9a66b]"
-                />
+                <Mail size={19} className="mt-0.5 shrink-0 text-[#d9a66b]" />
                 <span>hello@booknook.com</span>
               </li>
 
               <li className="flex items-start gap-3 text-sm text-white/65">
-                <Phone
-                  size={19}
-                  className="mt-0.5 shrink-0 text-[#d9a66b]"
-                />
+                <Phone size={19} className="mt-0.5 shrink-0 text-[#d9a66b]" />
                 <span>+880 1234-567890</span>
               </li>
 
               <li className="flex items-start gap-3 text-sm text-white/65">
-                <MapPin
-                  size={19}
-                  className="mt-0.5 shrink-0 text-[#d9a66b]"
-                />
+                <MapPin size={19} className="mt-0.5 shrink-0 text-[#d9a66b]" />
                 <span>Dhaka, Bangladesh</span>
               </li>
             </ul>
@@ -169,11 +152,18 @@ const Footer = () => {
         <div className="mt-12 border-t border-white/15 pt-7">
           <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
             <p className="text-sm text-white/55">
-            © 2026 BookNook. All rights reserved.
+              © 2026 BookNook. All rights reserved.
             </p>
-
-            <p className="text-sm text-white/55">
-              Made with <span className="text-[#d9a66b]">♥</span> by Saiful Islam Shihab.
+            <p className="text-sm text-white/90">
+              Made with <span className="text-amber-300">♥</span> by{" "}
+              <a
+                href="https://www.facebook.com/saiful.islam.shihab.426258"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-1 font-semibold text-white  border-white/50 hover:text-amber-300 hover:border-amber-300 transition-colors duration-300"
+              >
+                Saiful Islam Shihab
+              </a>
             </p>
           </div>
         </div>
