@@ -10,6 +10,7 @@ import { BookOpen, Mail, Lock } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
+
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
@@ -25,6 +26,7 @@ export default function LoginPage() {
     });
   };
 
+  // Email and Password Login
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -41,6 +43,7 @@ export default function LoginPage() {
       }
 
       toast.success("Login successful!");
+
       router.push("/");
       router.refresh();
     } catch (error) {
@@ -50,13 +53,14 @@ export default function LoginPage() {
     }
   };
 
+  // Google Login
   const handleGoogleLogin = async () => {
     setGoogleLoading(true);
 
     try {
       const { error } = await signIn.social({
         provider: "google",
-          callbackURL: "http://localhost:3000/",
+        callbackURL: `${window.location.origin}/`,
       });
 
       if (error) {
@@ -153,9 +157,11 @@ export default function LoginPage() {
         {/* Divider */}
         <div className="my-6 flex items-center gap-4">
           <div className="h-px flex-1 bg-[#e5dfd2]" />
+
           <span className="text-xs font-medium text-gray-400">
             OR CONTINUE WITH
           </span>
+
           <div className="h-px flex-1 bg-[#e5dfd2]" />
         </div>
 
@@ -193,7 +199,9 @@ export default function LoginPage() {
             </svg>
           )}
 
-          {googleLoading ? "Connecting to Google..." : "Continue with Google"}
+          {googleLoading
+            ? "Connecting to Google..."
+            : "Continue with Google"}
         </button>
 
         {/* Register Link */}
